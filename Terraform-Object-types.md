@@ -2,9 +2,25 @@
 
 In Terraform, there are several object types that are **used to represent various kinds of resources, variables, outputs, and other configurations**. Following are some examples of each:
 
+### Provider: 
+A provider is **used to configure and manage the lifecycle of an external service**, such as AWS or Azure. It is responsible for creating, updating, and deleting resources in that service.
+
+```
+provider "aws" {
+  region = var.region
+}
+```
+
+```
+provider "azurerm" {
+  features {
+  }
+}
+```
+
 ### Resource:
  A resource is the most commonly used object type in Terraform. **It represents a piece of infrastructure that needs to be created, updated, or deleted**.
-
+Each **Resource** is associated with a **Provider** and require additional information for configuration
  #### AWS EC2
 ```
 resource "aws_instance" "example" {
@@ -58,20 +74,5 @@ data "aws_vpc" "example" {
 ```
 data "azurerm_resources" "example" {
   resource_group_name = "example-resources"
-}
-```
-### Provider: 
-A provider is **used to configure and manage the lifecycle of an external service**, such as AWS or Azure. It is responsible for creating, updating, and deleting resources in that service.
-
-```
-provider "aws" {
-  region = var.region
-}
-```
-
-```
-provider "azurerm" {
-  features {
-  }
 }
 ```
