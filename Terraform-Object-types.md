@@ -40,6 +40,23 @@ resource "azurerm_resource_group" "example" {
 }
 ```
 
+### Data source: 
+A data source is **used to retrieve information from an external system, such as AWS or Azure**. It can be used to reference an existing resource or to retrieve information that is needed to create a new resource. 
+**Data sources** are also associated with providers.
+
+> Get AWS VPC id
+```
+data "aws_vpc" "example" {
+  id = "vpc-12345678"
+}
+```
+>  Get Resources from a Resource Group
+```
+data "azurerm_resources" "example" {
+  resource_group_name = "example-resources"
+}
+```
+
 ### Variable: 
 A variable is **used to pass data into a Terraform configuration**. It can be used to customize the behavior of a module or to provide input values for a resource. Below is an example of defining a variable:
 ```
@@ -61,18 +78,4 @@ output "azurerm_resource_group" {
 }
 ```
 
-### Data source: 
-A data source is **used to retrieve information from an external system, such as AWS or Azure**. It can be used to reference an existing resource or to retrieve information that is needed to create a new resource. 
 
-> Get AWS VPC id
-```
-data "aws_vpc" "example" {
-  id = "vpc-12345678"
-}
-```
->  Get Resources from a Resource Group
-```
-data "azurerm_resources" "example" {
-  resource_group_name = "example-resources"
-}
-```
